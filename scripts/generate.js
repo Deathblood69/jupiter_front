@@ -7,7 +7,7 @@ import { generateSectors } from "./generateSectors.js";
 import { generateOffices } from "./generateOffices.js";
 import { generateUsers } from "./generateUsers.js";
 
-const NUM_ENTERPRISES = 1;
+const NUM_ENTERPRISES = 3;
 const SERVICE_RANGE = [2, 4];
 const SECTOR_RANGE = [2, 5];
 const OFFICE_RANGE = [2, 4];

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import Box from "@mui/material/Box";
 import BasicFlow from "@/components/BasicFlow";
 import { useGetOrganizations } from "@/hooks/useGetOrganizations";
-import { generateUUID } from "../../scripts/utils";
+import { generateUUID } from "../../../scripts/utils";
 
 export default function HomePage() {
   const { enterprises, services, sectors, offices, isLoading } =
