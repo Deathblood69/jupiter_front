@@ -7,7 +7,6 @@ import Box from "@mui/material/Box";
 import MuiDrawer from "@mui/material/Drawer";
 import MuiAppBar, { AppBarProps as MuiAppBarProps } from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
-import CssBaseline from "@mui/material/CssBaseline";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
@@ -15,17 +14,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import AppListItems, { AppListItem } from "@/components/AppListItems";
-import {
-  Apps,
-  Business,
-  Category,
-  Gavel,
-  Group,
-  Home,
-  Hub,
-  Person,
-  WorkOutline,
-} from "@mui/icons-material";
+import { Apps, Business, Category, Gavel, Group, Home, Hub, Person, WorkOutline } from "@mui/icons-material";
 
 const drawerWidth = 240;
 const appBarHeight = "64px";
@@ -146,7 +135,6 @@ export default function MiniDrawer({ children }: Props) {
 
   return (
     <Fragment>
-      <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar>
           <IconButton

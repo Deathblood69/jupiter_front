@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Box from "@mui/material/Box";
-import BasicFlow from "@/components/Flow/BasicFlow";
+import BasicFlow from "@/components/BasicFlow";
 import { useGetOrganizations } from "@/hooks/useGetOrganizations";
 import { generateUUID } from "../../scripts/utils";
 
