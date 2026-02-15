@@ -11,7 +11,7 @@ import {
 import dagre from "@dagrejs/dagre";
 import "@xyflow/react/dist/style.css";
 
-export default function BasicFlow({ initialEdges, initialNodes }) {
+export default function BasicFlow({ initialEdges, initialNodes, darkMode }) {
   const dagreGraph = new dagre.graphlib.Graph().setDefaultEdgeLabel(() => ({}));
 
   const nodeWidth = 172;
@@ -91,6 +91,7 @@ export default function BasicFlow({ initialEdges, initialNodes }) {
       onConnect={onConnect}
       connectionLineType={ConnectionLineType.SmoothStep}
       fitView
+      colorMode={"system"}
     >
       <Panel position="top-right">
         <button className="xy-theme__button" onClick={() => onLayout("TB")}>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useQueries } from "@tanstack/react-query";
 import { getEntities } from "@/queries/getEntities";
 import { EnterpriseDTO } from "@/dto/EnterpriseDTO";
@@ -6,7 +8,7 @@ import { SectorDTO } from "@/dto/SectorDTO";
 import { OfficeDTO } from "@/dto/OfficeDTO";
 import { UserDTO } from "@/dto/UserDTO";
 
-export function useGetOrganizations() {
+export function useGetAllOrganizations() {
   const results = useQueries({
     queries: [
       {

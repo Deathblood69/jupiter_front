@@ -2,13 +2,13 @@
 
 import { useMemo } from "react";
 import Box from "@mui/material/Box";
-import BasicFlow from "@/components/BasicFlow";
-import { useGetOrganizations } from "@/hooks/useGetOrganizations";
-import { generateUUID } from "../../../scripts/utils";
+import BasicFlow from "@/components/Flow/BasicFlow";
+import { useGetAllOrganizations } from "@/hooks/useGetAllOrganizations";
+import { generateUUID } from "../../scripts/utils";
 
 export default function HomePage() {
   const { enterprises, services, sectors, offices, isLoading } =
-    useGetOrganizations();
+    useGetAllOrganizations();
 
   const { nodes, edges } = useMemo(() => {
     if (!enterprises.length && !services.length) {
@@ -88,7 +88,7 @@ export default function HomePage() {
 
   return (
     <Box sx={{ width: "100%", height: "calc(100vh - 64px)" }}>
-      <BasicFlow initialNodes={nodes} initialEdges={edges} />
+      <BasicFlow initialNodes={nodes} initialEdges={edges} darkMode={true} />
     </Box>
   );
 }

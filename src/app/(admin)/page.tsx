@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import HomePage from "@/ui/pages/HomePage";
+import HomePage from "@/ui/HomePage";
 
 export default function Page() {
   return (

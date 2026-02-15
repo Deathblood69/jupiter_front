@@ -1,6 +1,5 @@
 import { Fetch } from "@/types/Fetch";
-
-type Entity = "enterprises" | "services" | "sectors" | "offices" | "users";
+import { EndpointAPI } from "@/types/EndpointAPI";
 
 interface Options {
   page: number;
@@ -8,8 +7,8 @@ interface Options {
 }
 
 export async function getEntities<T>(
-  entity: Entity,
-  { page, pageSize }: Options = { page: 1, pageSize: 25 },
+  entity: EndpointAPI,
+  { page, pageSize }: Options | undefined = { page: 1, pageSize: 25 },
 ): Promise<Fetch<T>> {
   return fetch(
     `http://localhost:8080/${entity}?_page=${page}&_per_page=${pageSize}`,

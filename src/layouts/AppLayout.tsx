@@ -7,50 +7,35 @@ import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import MenuIcon from "@mui/icons-material/Menu";
-import AppListItems, { AppListItem } from "@/components/AppListItems";
-import {
-  Apps,
-  Business,
-  Category,
-  Gavel,
-  Group,
-  Home,
-  Hub,
-  Person,
-  WorkOutline,
-} from "@mui/icons-material";
+import AppListItems from "@/components/AppListItems";
 import { DrawerHeader } from "@/components/Drawer/DrawerHeader";
 import { STYLE_CONFIG } from "@/config/style.config";
 import { AppBar } from "@/components/AppBar/AppBar";
 import { Drawer } from "@/components/Drawer/Drawer";
 import AppIconButton from "@/components/Button/AppIconButton";
+import { MENU_ITEMS } from "@/config/menu.config";
+import { useRouter } from "next/navigation";
 
 interface Props {
   children: ReactNode;
 }
 
-const MENU_ITEMS: AppListItem[][] = [
-  [{ icon: <Home />, children: "Home" }],
-  [
-    { icon: <Person />, children: "Users" },
-    { icon: <WorkOutline />, children: "Offices" },
-    { icon: <Category />, children: "Sectors" },
-    { icon: <Hub />, children: "Services" },
-    { icon: <Business />, children: "Enterprises" },
-  ],
-  [
-    { icon: <Group />, children: "Groups" },
-    { icon: <Gavel />, children: "Rights" },
-    { icon: <Apps />, children: "Apps" },
-  ],
-];
-
 export default function MiniDrawer({ children }: Props) {
+  const router = useRouter();
+
   const [open, setOpen] = React.useState(false);
 
-  const handleDrawerOpen = () => {
+  function handleDrawerOpen() {
     setOpen((prevState) => !prevState);
-  };
+  }
+
+  async function handleClickItem(id: string) {
+    const items = MENU_ITEMS.flatMap((e) => e);
+    const found = items.find((item) => item.id === id);
+    if (found) {
+      router.push(found?.path);
+    }
+  }
 
   return (
     <Fragment>
@@ -75,7 +60,11 @@ export default function MiniDrawer({ children }: Props) {
       <Drawer component={"nav"} variant="permanent" open={open}>
         <DrawerHeader />
         <Divider />
-        <AppListItems open={open} items={MENU_ITEMS} />
+        <AppListItems
+          open={open}
+          items={MENU_ITEMS}
+          onClickItem={handleClickItem}
+        />
       </Drawer>
       <Box
         component="main"

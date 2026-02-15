@@ -8,6 +8,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Divider from "@mui/material/Divider";
 
 export interface AppListItem {
+  id: string;
   children: string | ReactNode;
   icon?: ReactNode;
 }
@@ -15,9 +16,10 @@ export interface AppListItem {
 interface Props {
   open: boolean;
   items: AppListItem[] | AppListItem[][];
+  onClickItem: (id: string) => void;
 }
 
-export default function AppListItems({ open, items }: Props) {
+export default function AppListItems({ open, items, onClickItem }: Props) {
   return (
     <Fragment>
       <List>
@@ -26,11 +28,16 @@ export default function AppListItems({ open, items }: Props) {
             {Array.isArray(item) ? (
               <Fragment>
                 {index !== 0 && <Divider />}
-                <AppListItems open={open} items={item} />
+                <AppListItems
+                  open={open}
+                  items={item}
+                  onClickItem={onClickItem}
+                />
               </Fragment>
             ) : (
               <ListItem disablePadding sx={{ display: "block" }}>
                 <ListItemButton
+                  onClick={() => onClickItem(item.id)}
                   sx={[
                     {
                       minHeight: 48,
