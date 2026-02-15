@@ -1,5 +1,5 @@
 // scripts/generateOffices.js
-import { ids, randomInt } from "./utils.js";
+import { generateUUID, randomInt } from "./utils.js";
 
 export function generateOffices(sectors, officeRange) {
   const offices = [];
@@ -7,7 +7,7 @@ export function generateOffices(sectors, officeRange) {
     const numOffices = randomInt(...officeRange);
     for (let o = 0; o < numOffices; o++) {
       offices.push({
-        id: ids.officeId++,
+        id: generateUUID(),
         name: `${sector.name}${o + 1}`,
         sectorId: sector.id,
       });

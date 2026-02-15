@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ReactNode } from "react";
+import { Fragment, ReactNode } from "react";
 import { CSSObject, styled, Theme, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import MuiDrawer from "@mui/material/Drawer";
@@ -28,6 +28,7 @@ import {
 } from "@mui/icons-material";
 
 const drawerWidth = 240;
+const appBarHeight = "64px";
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -144,7 +145,7 @@ export default function MiniDrawer({ children }: Props) {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Fragment>
       <CssBaseline />
       <AppBar position="fixed" open={open}>
         <Toolbar>
@@ -167,7 +168,7 @@ export default function MiniDrawer({ children }: Props) {
           </Typography>
         </Toolbar>
       </AppBar>
-      <Drawer variant="permanent" open={open}>
+      <Drawer component={"nav"} variant="permanent" open={open}>
         <DrawerHeader>
           <IconButton onClick={handleDrawerClose}>
             {theme.direction === "rtl" ? (
@@ -180,10 +181,16 @@ export default function MiniDrawer({ children }: Props) {
         <Divider />
         <AppListItems open={open} items={MENU_ITEMS} />
       </Drawer>
-      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-        <DrawerHeader />
+      <Box
+        component="main"
+        sx={{
+          mt: appBarHeight,
+          ml: open ? "240px" : appBarHeight,
+          minHeight: `calc(100vh - ${appBarHeight})`,
+        }}
+      >
         {children}
       </Box>
-    </Box>
+    </Fragment>
   );
 }

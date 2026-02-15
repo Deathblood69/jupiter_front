@@ -1,14 +1,10 @@
-import { Fragment, ReactNode } from "react";
-import MiniDrawer from "@/components/AppBar/MiniDrawer";
+import { ReactNode } from "react";
+import AppLayout from "@/layouts/AppLayout";
 
 interface Props {
   children: ReactNode;
 }
 
 export default function Layout({ children }: Props) {
-  return (
-    <Fragment>
-      <MiniDrawer>{children}</MiniDrawer>
-    </Fragment>
-  );
+  return <AppLayout>{children}</AppLayout>;
 }

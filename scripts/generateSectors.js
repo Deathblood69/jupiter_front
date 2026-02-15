@@ -1,5 +1,5 @@
 // scripts/generateSectors.js
-import { ids, randomInt } from "./utils.js";
+import { generateUUID, randomInt } from "./utils.js";
 
 export function generateSectors(services, sectorRange) {
   const sectors = [];
@@ -7,7 +7,7 @@ export function generateSectors(services, sectorRange) {
     const numSectors = randomInt(...sectorRange);
     for (let s = 0; s < numSectors; s++) {
       sectors.push({
-        id: ids.sectorId++,
+        id: generateUUID(),
         name: `${service.name}${s + 1}`,
         serviceId: service.id,
       });

@@ -1,5 +1,5 @@
 // scripts/generateServices.js
-import { ids, randomInt } from "./utils.js";
+import { generateUUID, randomInt } from "./utils.js";
 
 export function generateServices(enterprises, serviceRange) {
   const services = [];
@@ -7,8 +7,8 @@ export function generateServices(enterprises, serviceRange) {
     const numServices = randomInt(...serviceRange);
     for (let s = 0; s < numServices; s++) {
       services.push({
-        id: ids.serviceId++,
-        name: String.fromCharCode(65 + s),
+        id: generateUUID(),
+        name: `${String.fromCharCode(65 + s)}`,
         enterpriseId: enterprise.id,
       });
     }

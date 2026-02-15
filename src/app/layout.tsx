@@ -2,6 +2,7 @@ import "./globals.css";
 import { Fragment, ReactNode } from "react";
 import RootLayout from "@/layouts/RootLayout";
 import ThemeLayout from "@/layouts/ThemeLayout";
+import QueryLayout from "@/layouts/QueryLayout";
 
 interface Props {
   children: ReactNode;
@@ -10,9 +11,11 @@ interface Props {
 export default function Layout({ children }: Props) {
   return (
     <Fragment>
-      <RootLayout>
-        <ThemeLayout>{children}</ThemeLayout>
-      </RootLayout>
+      <QueryLayout>
+        <RootLayout>
+          <ThemeLayout>{children}</ThemeLayout>
+        </RootLayout>
+      </QueryLayout>
     </Fragment>
   );
 }
