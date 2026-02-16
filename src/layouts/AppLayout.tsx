@@ -46,7 +46,9 @@ export default function MiniDrawer({ children }: Props) {
           onClickItem={handleClickItem}
         />
       </AppDrawer>
-      <Box component="main">{children}</Box>
+      <Box component="main" sx={{ ml: "248px" }}>
+        {children}
+      </Box>
     </Fragment>
   );
 }
