@@ -1,4 +1,3 @@
-import { randomInt } from "../utils.js";
 import { faker } from "@faker-js/faker";
 
 const SUB_SECTORS = {
@@ -39,10 +38,10 @@ export function generateSectors(services, sectorRange) {
 
     if (subList.length === 0) return; // rien à générer pour ce service
 
-    const numSectors = randomInt(
-      sectorRange[0],
-      Math.min(sectorRange[1], subList.length),
-    );
+    const numSectors = faker.number.int({
+      min: sectorRange[0],
+      max: Math.min(sectorRange[1], subList.length),
+    });
 
     for (let i = 0; i < numSectors; i++) {
       const subName = subList[i % subList.length];

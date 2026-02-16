@@ -1,11 +1,14 @@
 // scripts/generateUsers.js
 import { faker } from "@faker-js/faker";
-import { randomInt } from "../utils.js";
 
 export function generateUsers(offices, userRange) {
   const users = [];
   offices.forEach((office) => {
-    const numUsers = randomInt(...userRange);
+    const numUsers = faker.number.int({
+      min: userRange[0],
+      max: userRange[0],
+    });
+
     for (let u = 0; u < numUsers; u++) {
       users.push({
         id: faker.string.uuid(),

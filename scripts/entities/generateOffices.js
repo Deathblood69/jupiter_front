@@ -1,4 +1,3 @@
-import { randomInt } from "../utils.js";
 import { faker } from "@faker-js/faker";
 
 const OFFICE_TYPES = [
@@ -18,7 +17,10 @@ export function generateOffices(sectors, officeRange) {
   const offices = [];
 
   sectors.forEach((sector) => {
-    const numOffices = randomInt(...officeRange);
+    const numOffices = faker.number.int({
+      min: officeRange[0],
+      max: officeRange[0],
+    });
 
     for (let i = 0; i < numOffices; i++) {
       const type = OFFICE_TYPES[i % OFFICE_TYPES.length];

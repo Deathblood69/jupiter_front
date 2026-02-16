@@ -1,4 +1,3 @@
-import { randomInt } from "../utils.js";
 import { faker } from "@faker-js/faker";
 
 const SECTOR_NAMES = [
@@ -28,7 +27,10 @@ export function generateServices(enterprises, serviceRange) {
   const services = [];
 
   enterprises.forEach((enterprise) => {
-    const numServices = randomInt(...serviceRange);
+    const numServices = faker.number.int({
+      min: serviceRange[0],
+      max: serviceRange[0],
+    });
 
     for (let i = 0; i < numServices; i++) {
       const name = SECTOR_NAMES[i % SECTOR_NAMES.length];
