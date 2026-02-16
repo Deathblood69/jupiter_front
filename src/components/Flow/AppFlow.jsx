@@ -11,7 +11,7 @@ import {
 import dagre from "@dagrejs/dagre";
 import "@xyflow/react/dist/style.css";
 
-export default function BasicFlow({ initialEdges, initialNodes, darkMode }) {
+export default function AppFlow({ initialEdges, initialNodes, darkMode }) {
   const dagreGraph = new dagre.graphlib.Graph().setDefaultEdgeLabel(() => ({}));
 
   const nodeWidth = 172;

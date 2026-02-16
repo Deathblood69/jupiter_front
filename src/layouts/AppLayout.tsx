@@ -7,11 +7,11 @@ import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import MenuIcon from "@mui/icons-material/Menu";
-import AppListItems from "@/components/AppListItems";
-import { DrawerHeader } from "@/components/Drawer/DrawerHeader";
+import AppListItems from "@/components/List/AppListItems";
+import { AppDrawerHeader } from "@/components/Drawer/AppDrawerHeader";
 import { STYLE_CONFIG } from "@/config/style.config";
 import { AppBar } from "@/components/AppBar/AppBar";
-import { Drawer } from "@/components/Drawer/Drawer";
+import { AppDrawer } from "@/components/Drawer/AppDrawer";
 import AppIconButton from "@/components/Button/AppIconButton";
 import { MENU_ITEMS } from "@/config/menu.config";
 import { useRouter } from "next/navigation";
@@ -57,15 +57,15 @@ export default function MiniDrawer({ children }: Props) {
           </Typography>
         </Toolbar>
       </AppBar>
-      <Drawer component={"nav"} variant="permanent" open={open}>
-        <DrawerHeader />
+      <AppDrawer component={"nav"} variant="permanent" open={open}>
+        <AppDrawerHeader />
         <Divider />
         <AppListItems
           open={open}
           items={MENU_ITEMS}
           onClickItem={handleClickItem}
         />
-      </Drawer>
+      </AppDrawer>
       <Box
         component="main"
         sx={{

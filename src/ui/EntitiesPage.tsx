@@ -1,6 +1,6 @@
 "use client";
 
-import EnhancedTable from "@/components/Table/EnhancedTable";
+import AppTable from "@/components/Table/AppTable";
 import { EndpointAPI } from "@/types/EndpointAPI";
 import Box from "@mui/material/Box";
 import { useGetEntities } from "@/hooks/useGetEntities";
@@ -21,7 +21,7 @@ export default function EntitiesPage<T>({ title, api, headCells }: Props<T>) {
 
   return (
     <Box sx={{ p: 3 }}>
-      <EnhancedTable<T> title={title} headCells={headCells} rows={data} />
+      <AppTable<T> title={title} headCells={headCells} rows={data} />
     </Box>
   );
 }

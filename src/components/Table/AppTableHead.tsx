@@ -18,7 +18,7 @@ interface EnhancedTableProps<T> {
   headCells: readonly HeadCell<T>[];
 }
 
-export function EnhancedTableHead<T>({
+export function AppTableHead<T>({
   onSelectAllClick,
   order,
   orderBy,

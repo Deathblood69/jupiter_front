@@ -10,9 +10,9 @@ import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Checkbox from "@mui/material/Checkbox";
-import { EnhancedTableToolbar } from "@/components/Table/EnhancedTableToolbar";
+import { AppTableToolbar } from "@/components/Table/AppTableToolbar";
 import { HeadCell, Order } from "@/components/Table/utils";
-import { EnhancedTableHead } from "@/components/Table/EnhancedTableHead";
+import { AppTableHead } from "@/components/Table/AppTableHead";
 
 interface Props<T> {
   title: string;
@@ -20,7 +20,7 @@ interface Props<T> {
   rows: (T & { id: string })[];
 }
 
-export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
+export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
   const [order, setOrder] = React.useState<Order>("asc");
   const [orderBy, setOrderBy] = React.useState<keyof T>();
   const [selected, setSelected] = React.useState<readonly string[]>([]);
@@ -82,14 +82,14 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
   return (
     <Box sx={{ width: "100%" }}>
       <Paper sx={{ width: "100%", mb: 2 }}>
-        <EnhancedTableToolbar title={title} numSelected={selected.length} />
+        <AppTableToolbar title={title} numSelected={selected.length} />
         <TableContainer>
           <Table
             sx={{ minWidth: 750 }}
             aria-labelledby="tableTitle"
             size={"medium"}
           >
-            <EnhancedTableHead<T>
+            <AppTableHead<T>
               headCells={headCells}
               numSelected={selected.length}
               order={order}

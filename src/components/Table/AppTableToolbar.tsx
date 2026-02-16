@@ -12,7 +12,7 @@ interface EnhancedTableToolbarProps {
   numSelected: number;
 }
 
-export function EnhancedTableToolbar({
+export function AppTableToolbar({
   title,
   numSelected,
 }: EnhancedTableToolbarProps) {

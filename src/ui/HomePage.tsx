@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Box from "@mui/material/Box";
-import BasicFlow from "@/components/Flow/BasicFlow";
+import AppFlow from "@/components/Flow/AppFlow";
 import { useGetAllOrganizations } from "@/hooks/useGetAllOrganizations";
 import { generateUUID } from "../../scripts/utils";
 
@@ -88,7 +88,7 @@ export default function HomePage() {
 
   return (
     <Box sx={{ width: "100%", height: "calc(100vh - 64px)" }}>
-      <BasicFlow initialNodes={nodes} initialEdges={edges} darkMode={true} />
+      <AppFlow initialNodes={nodes} initialEdges={edges} darkMode={true} />
     </Box>
   );
 }
