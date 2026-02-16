@@ -1,4 +1,5 @@
-import { generateUUID, randomInt } from "../utils.js";
+import { randomInt } from "../utils.js";
+import { faker } from "@faker-js/faker";
 
 const SUB_SECTORS = {
   IT: ["Software", "Infrastructure", "Security", "Support"],
@@ -34,7 +35,10 @@ export function generateSectors(services, sectorRange) {
   const sectors = [];
 
   services.forEach((service) => {
-    const subList = SUB_SECTORS[service.name] || [];
+    const subList = SUB_SECTORS[service.type] || [];
+
+    if (subList.length === 0) return; // rien à générer pour ce service
+
     const numSectors = randomInt(
       sectorRange[0],
       Math.min(sectorRange[1], subList.length),
@@ -44,9 +48,9 @@ export function generateSectors(services, sectorRange) {
       const subName = subList[i % subList.length];
 
       sectors.push({
-        id: generateUUID(),
+        id: faker.string.uuid(),
         name: `${subName}`,
-        code: `${service.code}-${toShortCode(subName, 2)}`, // SAL-D
+        code: `${service.code}-${toShortCode(subName, 2)}`,
         serviceId: service.id,
       });
     }

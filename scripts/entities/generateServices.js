@@ -1,4 +1,5 @@
-import { generateUUID, randomInt } from "../utils.js";
+import { randomInt } from "../utils.js";
+import { faker } from "@faker-js/faker";
 
 const SECTOR_NAMES = [
   "Sales",
@@ -33,8 +34,9 @@ export function generateServices(enterprises, serviceRange) {
       const name = SECTOR_NAMES[i % SECTOR_NAMES.length];
 
       services.push({
-        id: generateUUID(),
-        name,
+        id: faker.string.uuid(),
+        name: `${enterprise.code} - ${name}`,
+        type: name,
         code: toShortCode(name, 3), // SAL, HR, FIN, RD...
         enterpriseId: enterprise.id,
       });

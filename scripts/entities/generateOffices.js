@@ -1,4 +1,5 @@
-import { generateUUID, randomInt } from "../utils.js";
+import { randomInt } from "../utils.js";
+import { faker } from "@faker-js/faker";
 
 const OFFICE_TYPES = [
   "Headquarters",
@@ -23,7 +24,7 @@ export function generateOffices(sectors, officeRange) {
       const type = OFFICE_TYPES[i % OFFICE_TYPES.length];
 
       offices.push({
-        id: generateUUID(),
+        id: faker.string.uuid(),
         name: `${type}`,
         code: `${sector.code}-${toShortCode(type)}`, // SAL-D-H
         sectorId: sector.id,
