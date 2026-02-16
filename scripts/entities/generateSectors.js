@@ -45,7 +45,7 @@ export function generateSectors(services, sectorRange) {
 
       sectors.push({
         id: generateUUID(),
-        name: `${service.name} - ${subName}`,
+        name: `${subName}`,
         code: `${service.code}-${toShortCode(subName, 2)}`, // SAL-D
         serviceId: service.id,
       });

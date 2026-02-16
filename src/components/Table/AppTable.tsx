@@ -18,23 +18,30 @@ interface Props<T> {
   title: string;
   headCells: readonly HeadCell<T>[];
   rows: (T & { id: string })[];
+  order: Order;
+  orderBy?: keyof T;
+  page: number;
+  rowsPerPage: number;
+  total?: number;
+  onRequestSort: (property: keyof T) => void;
+  onChangePage: (newPage: number) => void;
+  onChangeRowsPerPage: (newRowsPerPage: number) => void;
 }
 
-export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
-  const [order, setOrder] = React.useState<Order>("asc");
-  const [orderBy, setOrderBy] = React.useState<keyof T>();
+export default function AppTable<T>({
+  title,
+  headCells,
+  rows,
+  order,
+  orderBy,
+  page,
+  rowsPerPage,
+  total,
+  onRequestSort,
+  onChangePage,
+  onChangeRowsPerPage,
+}: Props<T>) {
   const [selected, setSelected] = React.useState<readonly string[]>([]);
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
-
-  const handleRequestSort = (
-    _: React.MouseEvent<unknown>,
-    property: keyof T,
-  ) => {
-    const isAsc = orderBy === property && order === "asc";
-    setOrder(isAsc ? "desc" : "asc");
-    setOrderBy(property);
-  };
 
   const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.checked) {
@@ -64,18 +71,6 @@ export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
     setSelected(newSelected);
   };
 
-  const handleChangePage = (_: unknown, newPage: number) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
-  // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
@@ -87,7 +82,7 @@ export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
           <Table
             sx={{ minWidth: 750 }}
             aria-labelledby="tableTitle"
-            size={"medium"}
+            size="medium"
           >
             <AppTableHead<T>
               headCells={headCells}
@@ -95,7 +90,7 @@ export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
               order={order}
               orderBy={orderBy}
               onSelectAllClick={handleSelectAllClick}
-              onRequestSort={handleRequestSort}
+              onRequestSort={(_, property) => onRequestSort(property)}
               rowCount={rows.length}
             />
             <TableBody>
@@ -137,11 +132,7 @@ export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
                 );
               })}
               {emptyRows > 0 && (
-                <TableRow
-                  style={{
-                    height: 53 * emptyRows,
-                  }}
-                >
+                <TableRow style={{ height: 53 * emptyRows }}>
                   <TableCell colSpan={6} />
                 </TableRow>
               )}
@@ -151,11 +142,13 @@ export default function AppTable<T>({ title, headCells, rows }: Props<T>) {
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
-          count={rows.length}
-          rowsPerPage={rowsPerPage}
+          count={total ?? rows.length}
+          rowsPerPage={rows.length}
           page={page}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
+          onPageChange={(_, newPage) => onChangePage(newPage)}
+          onRowsPerPageChange={(event) =>
+            onChangeRowsPerPage(parseInt(event.target.value, 10))
+          }
         />
       </Paper>
     </Box>

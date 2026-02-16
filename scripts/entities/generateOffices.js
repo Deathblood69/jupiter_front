@@ -24,7 +24,7 @@ export function generateOffices(sectors, officeRange) {
 
       offices.push({
         id: generateUUID(),
-        name: `${sector.name} - ${type}`,
+        name: `${type}`,
         code: `${sector.code}-${toShortCode(type)}`, // SAL-D-H
         sectorId: sector.id,
       });

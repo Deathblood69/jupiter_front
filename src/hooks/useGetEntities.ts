@@ -12,6 +12,7 @@ export function useGetEntities<T>(entity: EndpointAPI) {
 
   return {
     data: data?.data ?? [],
+    total: data?.items,
     isLoading,
   };
 }
