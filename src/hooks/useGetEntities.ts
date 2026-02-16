@@ -10,8 +10,6 @@ export function useGetEntities<T>(entity: EndpointAPI) {
     queryFn: () => getEntities<T & { id: string }>(entity),
   });
 
-  console.log("useGetEntities", entity, data?.data);
-
   return {
     data: data?.data ?? [],
     isLoading,

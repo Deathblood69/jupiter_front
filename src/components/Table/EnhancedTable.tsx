@@ -10,8 +10,6 @@ import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Checkbox from "@mui/material/Checkbox";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Switch from "@mui/material/Switch";
 import { EnhancedTableToolbar } from "@/components/Table/EnhancedTableToolbar";
 import { HeadCell, Order } from "@/components/Table/utils";
 import { EnhancedTableHead } from "@/components/Table/EnhancedTableHead";
@@ -24,14 +22,13 @@ interface Props<T> {
 
 export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
   const [order, setOrder] = React.useState<Order>("asc");
-  const [orderBy, setOrderBy] = React.useState<keyof T>(headCells[0].id);
+  const [orderBy, setOrderBy] = React.useState<keyof T>();
   const [selected, setSelected] = React.useState<readonly string[]>([]);
   const [page, setPage] = React.useState(0);
-  const [dense, setDense] = React.useState(false);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
   const handleRequestSort = (
-    event: React.MouseEvent<unknown>,
+    _: React.MouseEvent<unknown>,
     property: keyof T,
   ) => {
     const isAsc = orderBy === property && order === "asc";
@@ -48,7 +45,7 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
     setSelected([]);
   };
 
-  const handleClick = (event: React.MouseEvent<unknown>, id: string) => {
+  const handleClick = (_: React.MouseEvent<unknown>, id: string) => {
     const selectedIndex = selected.indexOf(id);
     let newSelected: readonly string[] = [];
 
@@ -67,7 +64,7 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
     setSelected(newSelected);
   };
 
-  const handleChangePage = (event: unknown, newPage: number) => {
+  const handleChangePage = (_: unknown, newPage: number) => {
     setPage(newPage);
   };
 
@@ -76,10 +73,6 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
   ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
-  };
-
-  const handleChangeDense = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setDense(event.target.checked);
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -94,7 +87,7 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
           <Table
             sx={{ minWidth: 750 }}
             aria-labelledby="tableTitle"
-            size={dense ? "small" : "medium"}
+            size={"medium"}
           >
             <EnhancedTableHead<T>
               headCells={headCells}
@@ -146,7 +139,7 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
               {emptyRows > 0 && (
                 <TableRow
                   style={{
-                    height: (dense ? 33 : 53) * emptyRows,
+                    height: 53 * emptyRows,
                   }}
                 >
                   <TableCell colSpan={6} />
@@ -165,10 +158,6 @@ export default function EnhancedTable<T>({ title, headCells, rows }: Props<T>) {
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
       </Paper>
-      <FormControlLabel
-        control={<Switch checked={dense} onChange={handleChangeDense} />}
-        label="Dense padding"
-      />
     </Box>
   );
 }

@@ -1,6 +1,7 @@
-export type EndpointAPI =
-  | "enterprises"
-  | "services"
-  | "sectors"
-  | "offices"
-  | "users";
+export enum EndpointAPI {
+  enterprises = "enterprises",
+  services = "services",
+  sectors = "sectors",
+  offices = "offices",
+  users = "users",
+}

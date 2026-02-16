@@ -26,4 +26,4 @@ fs.writeJsonSync(
   { spaces: 2 },
 );
 
-console.log("db.json successfully generated. !");
+console.info("db.json successfully generated. !");

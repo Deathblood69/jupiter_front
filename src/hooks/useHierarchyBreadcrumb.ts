@@ -7,27 +7,29 @@ import { ServiceDTO } from "@/dto/ServiceDTO";
 import { SectorDTO } from "@/dto/SectorDTO";
 import { OfficeDTO } from "@/dto/OfficeDTO";
 import { PATHS_CONFIG } from "@/config/paths.config";
-import { EntityType } from "@/types/EntityType";
+
+import { EndpointAPI } from "@/types/EndpointAPI";
+import { EntityType } from "@/config/entity.config";
 
 export function useHierarchyBreadcrumb(type: EntityType, id: string) {
   // Niveau le plus bas
   const { data: office } = useGetEntityById<OfficeDTO>(
-    "offices",
+    EndpointAPI.offices,
     type === "office" ? id : undefined,
   );
 
   const { data: sector } = useGetEntityById<SectorDTO>(
-    "sectors",
+    EndpointAPI.sectors,
     type === "sector" ? id : office?.sectorId,
   );
 
   const { data: service } = useGetEntityById<ServiceDTO>(
-    "services",
+    EndpointAPI.services,
     type === "service" ? id : sector?.serviceId,
   );
 
   const { data: enterprise } = useGetEntityById<EnterpriseDTO>(
-    "enterprises",
+    EndpointAPI.enterprises,
     type === "enterprise" ? id : service?.enterpriseId,
   );
 
