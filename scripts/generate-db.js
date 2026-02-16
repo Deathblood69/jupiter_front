@@ -1,11 +1,11 @@
 // scripts/generate.js
 import fs from "fs-extra";
 
-import { generateEnterprises } from "./generateEnterprises.js";
-import { generateServices } from "./generateServices.js";
-import { generateSectors } from "./generateSectors.js";
-import { generateOffices } from "./generateOffices.js";
-import { generateUsers } from "./generateUsers.js";
+import { generateEnterprises } from "./entities/generateEnterprises.js";
+import { generateServices } from "./entities/generateServices.js";
+import { generateSectors } from "./entities/generateSectors.js";
+import { generateOffices } from "./entities/generateOffices.js";
+import { generateUsers } from "./entities/generateUsers.js";
 
 const NUM_ENTERPRISES = 3;
 const SERVICE_RANGE = [2, 4];

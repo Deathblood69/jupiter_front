@@ -38,28 +38,28 @@ export function useHierarchyBreadcrumb(type: EntityType, id: string) {
 
     if (enterprise) {
       items.push({
-        label: enterprise.name,
+        label: enterprise.code,
         path: `${PATHS_CONFIG.enterprises}/${enterprise.id}`,
       });
     }
 
     if (service) {
       items.push({
-        label: service.name,
+        label: service.code,
         path: `${PATHS_CONFIG.services}/${service.id}`,
       });
     }
 
     if (sector) {
       items.push({
-        label: sector.name,
+        label: sector.code,
         path: `${PATHS_CONFIG.sectors}/${sector.id}`,
       });
     }
 
     if (office) {
       items.push({
-        label: office.name,
+        label: office.code,
         path: `${PATHS_CONFIG.offices}/${office.id}`,
       });
     }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "backend:dev": "npx json-server --watch db.json -p 8080",
-    "backend:generate-db": "node scripts/generate.js",
+    "backend:generate-db": "node scripts/generate-db.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
