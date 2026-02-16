@@ -25,7 +25,7 @@ export default function EntitiesPage<T>({ title, api, headCells }: Props<T>) {
     handleRequestSort,
     handleChangePage,
     handleChangeRowsPerPage,
-  } = useTable(data, 5);
+  } = useTable(data, 10);
 
   if (isLoading) {
     return <div>Chargement...</div>;

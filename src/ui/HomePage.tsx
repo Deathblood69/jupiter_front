@@ -87,7 +87,7 @@ export default function HomePage() {
   }
 
   return (
-    <Box sx={{ width: "100%", height: "calc(100vh - 64px)" }}>
+    <Box sx={{ width: "100%", height: "100vh" }}>
       <AppFlow initialNodes={nodes} initialEdges={edges} darkMode={true} />
     </Box>
   );
