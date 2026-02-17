@@ -1,5 +1,5 @@
-import { EndpointAPI } from "@/types/EndpointAPI";
 import { ReactNode } from "react";
+import { EndpointAPI } from "@/types/EndpointAPI";
 import {
   defaultUserDTOFilter,
   USER_HEAD_CELLS,
