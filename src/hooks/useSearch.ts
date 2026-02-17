@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ReadonlyURLSearchParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface SearchOptions<T> {
   input: Record<string, string | string[]>; // support des tableaux pour filtres multiples
@@ -24,51 +24,14 @@ export default function useSearch<T>(
   const searchParams = useSearchParams();
 
   const [search, setSearch] = useState<SearchOptions<T>>(() => {
-    if (!searchParams) return initial;
-
-    const query = Object.fromEntries(searchParams.entries());
-
-    // Extraire les inputs directement depuis les paramètres
-    const input: Record<string, string | string[]> = { ...initial.input };
-    searchParams.forEach((value, key) => {
-      if (["order", "orderBy", "page", "perPage"].includes(key)) return;
-
-      if (input[key]) {
-        input[key] = Array.isArray(input[key])
-          ? [...(input[key] as string[]), value]
-          : [input[key] as string, value];
-      } else {
-        input[key] = value;
-      }
-    });
-
-    return {
-      ...initial,
-      input,
-      order: (query.order as "asc" | "desc") || initial.order,
-      orderBy: (query.orderBy as keyof T) || initial.orderBy,
-      page: query.page ? parseInt(query.page, 10) : initial.page,
-      perPage: query.perPage ? parseInt(query.perPage, 10) : initial.perPage,
-    };
+    if (!searchParams) {
+      return initial;
+    }
+    return getParamsFromUrl<T>(initial, searchParams);
   });
 
   useEffect(() => {
-    const params = new URLSearchParams();
-
-    // Ajouter chaque input comme paramètre simple
-    Object.entries(search.input).forEach(([key, value]) => {
-      if (Array.isArray(value)) {
-        value.forEach((v) => params.append(key, v));
-      } else {
-        params.set(key, value);
-      }
-    });
-
-    if (search.orderBy) params.set("orderBy", search.orderBy as string);
-    params.set("order", search.order);
-    params.set("page", search.page.toString());
-    params.set("perPage", search.perPage.toString());
-
+    const params = getParamsToUrl<T>(search);
     router.replace(`${pathname}?${params.toString()}`);
   }, [search, pathname, router]);
 
@@ -80,4 +43,52 @@ export default function useSearch<T>(
   }
 
   return [search, handleSearch] as const;
+}
+
+function getParamsFromUrl<T>(
+  initial: SearchOptions<T>,
+  searchParams: ReadonlyURLSearchParams,
+) {
+  const query = Object.fromEntries(searchParams.entries());
+
+  const input: Record<string, string | string[]> = { ...initial.input };
+  searchParams.forEach((value, key) => {
+    if (["order", "orderBy", "page", "perPage"].includes(key)) return;
+
+    if (input[key]) {
+      input[key] = Array.isArray(input[key])
+        ? [...(input[key] as string[]), value]
+        : [input[key] as string, value];
+    } else {
+      input[key] = value;
+    }
+  });
+
+  return {
+    ...initial,
+    input,
+    order: (query.order as "asc" | "desc") || initial.order,
+    orderBy: (query.orderBy as keyof T) || initial.orderBy,
+    page: query.page ? parseInt(query.page, 10) : initial.page,
+    perPage: query.perPage ? parseInt(query.perPage, 10) : initial.perPage,
+  };
+}
+
+function getParamsToUrl<T>(search: SearchOptions<T>) {
+  const params = new URLSearchParams();
+
+  Object.entries(search.input).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.filter((v) => v !== "").forEach((v) => params.append(key, v));
+    } else if (value !== "") {
+      params.set(key, value);
+    }
+  });
+
+  if (search.orderBy) params.set("orderBy", search.orderBy as string);
+  params.set("order", search.order);
+  params.set("page", search.page.toString());
+  params.set("perPage", search.perPage.toString());
+
+  return params;
 }
