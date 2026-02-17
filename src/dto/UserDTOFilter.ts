@@ -21,7 +21,8 @@ export const UserDTOFilterSchema = z.object({
     .regex(/^[A-Za-zÀ-ÖØ-öø-ÿ '-]+$/, {
       message: "Name contains invalid characters",
     })
-    .optional(),
+    .optional()
+    .or(z.literal("")),
   email: z.email({ message: "Invalid email" }).optional().or(z.literal("")),
   phone: z
     .string()
@@ -29,6 +30,7 @@ export const UserDTOFilterSchema = z.object({
       message:
         "Invalid phone number. Must be +XX X XX XX XX XX or XX XX XX XX XX",
     })
-    .optional(),
+    .optional()
+    .or(z.literal("")),
   officeId: z.string().optional(),
 });

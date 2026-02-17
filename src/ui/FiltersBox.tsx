@@ -1,19 +1,5 @@
-import {
-  Children,
-  cloneElement,
-  isValidElement,
-  ReactElement,
-  ReactNode,
-  useState,
-} from "react";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Button,
-  Grid,
-  Typography,
-} from "@mui/material";
+import { Children, cloneElement, isValidElement, ReactElement, ReactNode, useState } from "react";
+import { Accordion, AccordionDetails, AccordionSummary, Button, Grid, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Form from "next/form";
 
@@ -31,7 +17,6 @@ export default function FiltersBox({ filter, onFilter, children }: Props) {
     formData.forEach((value, key) => {
       values[key] = value.toString();
     });
-    console.log(values);
     onFilter(values);
   }
 
