@@ -1,6 +1,6 @@
 import AppBreadcrumbs from "@/components/Breadcrumbs/AppBreadcrumbs";
 import { useHierarchyBreadcrumb } from "@/hooks/useHierarchyBreadcrumb";
-import { EntityType } from "@/config/entity.config";
+import { EntityType } from "@/entities/entity.config";
 
 interface Props {
   id: string;

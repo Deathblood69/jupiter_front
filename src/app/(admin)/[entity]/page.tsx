@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 import EntitiesPage from "@/ui/EntitiesPage";
 import { notFound, useParams } from "next/navigation";
-import { ENTITY_CONFIG } from "@/config/entity.config";
+import { ENTITY_CONFIG } from "@/entities/entity.config";
 
 export default function Page() {
   const params = useParams();

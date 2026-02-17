@@ -5,3 +5,7 @@ export interface ServiceDTO {
   code: string;
   enterpriseId: string;
 }
+
+export interface ServiceDTOFilter {
+  name: string;
+}

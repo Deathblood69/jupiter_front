@@ -4,9 +4,9 @@ import AppTable from "@/components/Table/AppTable";
 import { EndpointAPI } from "@/types/EndpointAPI";
 import Box from "@mui/material/Box";
 import { useGetEntities } from "@/hooks/useGetEntities";
-import { HeadCell } from "@/components/Table/utils";
+import { HeadCell } from "@/types/utils";
 import useSearch from "@/hooks/useSearch";
-import FiltersBox from "@/ui/FiltersBox";
+import FiltersForm from "@/ui/FiltersForm";
 import { ReactNode } from "react";
 
 interface Props<T> {
@@ -55,9 +55,9 @@ export default function EntitiesPage<T>({
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2, p: 3 }}>
-      <FiltersBox filter={input} onFilter={handleSearchInput}>
+      <FiltersForm filter={input} onFilter={handleSearchInput}>
         {filter}
-      </FiltersBox>
+      </FiltersForm>
       <AppTable<T>
         title={title}
         headCells={headCells}

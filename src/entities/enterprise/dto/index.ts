@@ -8,3 +8,7 @@ export interface EnterpriseDTO {
   country: string;
   founded: string;
 }
+
+export interface EnterpriseDTOFilter {
+  name: string;
+}

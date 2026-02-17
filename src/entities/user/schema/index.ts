@@ -1,19 +1,5 @@
 import { z } from "zod";
 
-export interface UserDTOFilter {
-  name: string;
-  email: string;
-  phone: string;
-  officeId: string;
-}
-
-export const defaultUserDTOFilter: UserDTOFilter = {
-  name: "",
-  email: "",
-  phone: "",
-  officeId: "",
-};
-
 export const UserDTOFilterSchema = z.object({
   name: z
     .string()
@@ -35,11 +21,6 @@ export const UserDTOFilterSchema = z.object({
       message:
         "Invalid phone number. Must be +XX X XX XX XX XX or XX XX XX XX XX",
     })
-    .optional()
-    .transform((val) => val ?? "")
-    .or(z.literal("")),
-  officeId: z
-    .string()
     .optional()
     .transform((val) => val ?? "")
     .or(z.literal("")),

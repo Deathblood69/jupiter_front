@@ -2,14 +2,14 @@
 
 import { useMemo } from "react";
 import useGetEntityById from "@/hooks/useGetEntityById";
-import { EnterpriseDTO } from "@/dto/EnterpriseDTO";
-import { ServiceDTO } from "@/dto/ServiceDTO";
-import { SectorDTO } from "@/dto/SectorDTO";
-import { OfficeDTO } from "@/dto/OfficeDTO";
+import { ServiceDTO } from "@/entities/service";
+import { SectorDTO } from "@/entities/sector";
+import { OfficeDTO } from "@/entities/office";
 import { PATHS_CONFIG } from "@/config/paths.config";
 
 import { EndpointAPI } from "@/types/EndpointAPI";
-import { EntityType } from "@/config/entity.config";
+import { EntityType } from "@/entities/entity.config";
+import { EnterpriseDTO } from "@/entities/enterprise";
 
 export function useHierarchyBreadcrumb(type: EntityType, id: string) {
   // Niveau le plus bas

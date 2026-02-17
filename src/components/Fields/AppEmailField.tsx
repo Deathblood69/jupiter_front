@@ -9,7 +9,7 @@ interface EmailFieldProps {
   helperText?: string;
 }
 
-export default function EmailField({
+export default function AppEmailField({
   id,
   label,
   value,

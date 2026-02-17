@@ -1,5 +1,19 @@
-import { Children, cloneElement, isValidElement, ReactElement, ReactNode, useState } from "react";
-import { Accordion, AccordionDetails, AccordionSummary, Button, Grid, Typography } from "@mui/material";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  ReactElement,
+  ReactNode,
+  useState,
+} from "react";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Button,
+  Grid,
+  Typography,
+} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Form from "next/form";
 
@@ -9,7 +23,7 @@ interface Props {
   children?: ReactNode;
 }
 
-export default function FiltersBox({ filter, onFilter, children }: Props) {
+export default function FiltersForm({ filter, onFilter, children }: Props) {
   const [expanded, setExpanded] = useState(true);
 
   function handleSubmit(formData: FormData) {

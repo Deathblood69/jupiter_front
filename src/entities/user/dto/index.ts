@@ -5,3 +5,9 @@ export interface UserDTO {
   phone: string;
   officeId: string;
 }
+
+export interface UserDTOFilter {
+  name: string;
+  email: string;
+  phone: string;
+}

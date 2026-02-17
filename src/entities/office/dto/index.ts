@@ -4,3 +4,7 @@ export interface OfficeDTO {
   code: string;
   sectorId: string;
 }
+
+export interface OfficeDTOFilter {
+  name: string;
+}

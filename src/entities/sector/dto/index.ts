@@ -4,3 +4,7 @@ export interface SectorDTO {
   code: string;
   serviceId: string;
 }
+
+export interface SectorDTOFilter {
+  name: string;
+}

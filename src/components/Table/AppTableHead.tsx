@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ReactNode } from "react";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
@@ -6,13 +7,23 @@ import Checkbox from "@mui/material/Checkbox";
 import TableSortLabel from "@mui/material/TableSortLabel";
 import Box from "@mui/material/Box";
 import { visuallyHidden } from "@mui/utils";
-import { HeadCell, Order } from "@/components/Table/utils";
+
+interface HeadCell<T> {
+  id: keyof T;
+  label: string;
+  numeric?: boolean;
+  disablePadding?: boolean;
+  children?: (
+    keyof: string | number | symbol,
+    id: string | number | boolean,
+  ) => ReactNode;
+}
 
 interface EnhancedTableProps<T> {
   numSelected: number;
   onRequestSort: (event: React.MouseEvent<unknown>, property: keyof T) => void;
   onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  order: Order;
+  order: "asc" | "desc";
   orderBy: string | number | symbol | undefined;
   rowCount: number;
   headCells: readonly HeadCell<T>[];

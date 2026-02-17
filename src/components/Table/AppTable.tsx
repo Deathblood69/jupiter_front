@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -12,8 +13,18 @@ import Paper from "@mui/material/Paper";
 import Checkbox from "@mui/material/Checkbox";
 import Skeleton from "@mui/material/Skeleton";
 import { AppTableToolbar } from "@/components/Table/AppTableToolbar";
-import { HeadCell } from "@/components/Table/utils";
 import { AppTableHead } from "@/components/Table/AppTableHead";
+
+interface HeadCell<T> {
+  id: keyof T;
+  label: string;
+  numeric?: boolean;
+  disablePadding?: boolean;
+  children?: (
+    keyof: string | number | symbol,
+    id: string | number | boolean,
+  ) => ReactNode;
+}
 
 interface Props<T> {
   title: string;

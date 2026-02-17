@@ -1,4 +1,4 @@
-export interface Fetch<T> {
+export interface FetchArray<T> {
   first: number;
   prev: number;
   next: number;
