@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 interface SearchOptions<T> {
-  input: string;
+  input: Record<string, string>;
   order: "asc" | "desc";
   orderBy?: keyof T;
   page: number;
@@ -10,7 +10,7 @@ interface SearchOptions<T> {
 
 export default function useSearch<T>(
   initial: SearchOptions<T> = {
-    input: "",
+    input: {},
     order: "asc",
     page: 1,
     perPage: 10,
@@ -20,7 +20,7 @@ export default function useSearch<T>(
 
   function handleSearch(
     key: keyof typeof search,
-    value: string | number | symbol,
+    value: string | number | symbol | Record<string, string>,
   ) {
     setSearch((prevState) => ({ ...prevState, [key]: value }));
   }

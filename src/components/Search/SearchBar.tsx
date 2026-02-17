@@ -1,25 +1,24 @@
 import TextField from "@mui/material/TextField";
-import Stack from "@mui/material/Stack";
 import Autocomplete from "@mui/material/Autocomplete";
 
 interface Props {
+  title: string;
   search: string;
   onSearch: (value: string) => void;
 }
 
-export default function SearchBar({ search, onSearch }: Props) {
+export default function SearchBar({ title, search, onSearch }: Props) {
   return (
-    <Stack spacing={2} sx={{ width: 300 }}>
-      <Autocomplete
-        freeSolo
-        value={search}
-        onInputChange={(_, newValue) => onSearch(newValue)}
-        disableClearable
-        options={[]}
-        renderInput={(params) => (
-          <TextField {...params} label="Search input" type="search" />
-        )}
-      />
-    </Stack>
+    <Autocomplete
+      fullWidth={true}
+      freeSolo
+      value={search}
+      onInputChange={(_, newValue) => onSearch(newValue)}
+      disableClearable
+      options={[]}
+      renderInput={(params) => (
+        <TextField {...params} label={title} type="search" />
+      )}
+    />
   );
 }

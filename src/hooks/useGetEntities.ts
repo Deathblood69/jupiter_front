@@ -5,6 +5,7 @@ import { EndpointAPI } from "@/types/EndpointAPI";
 import { getEntities } from "@/queries/getEntities";
 
 interface Options {
+  input: Record<string, string>;
   page: number;
   pageSize: number;
   sort: "asc" | "desc";
@@ -16,12 +17,14 @@ export function useGetEntities<T>(entity: EndpointAPI, options: Options) {
     queryKey: [entity, options],
     queryFn: () => {
       const params = new URLSearchParams();
+
       params.append("_page", String(options.page));
       params.append("_per_page", String(options.pageSize));
       params.append(
         "_sort",
-        (options.sort === "asc" ? "+" : "-") + String(options.sortBy),
+        (options.sort === "asc" ? "" : "-") + String(options.sortBy),
       );
+
       return getEntities<T & { id: string }>(entity, params);
     },
   });

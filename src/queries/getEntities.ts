@@ -6,6 +6,9 @@ export async function getEntities<T>(
   searchParams: URLSearchParams,
 ) {
   const url = `http://localhost:8080/${entity}?${searchParams.toString()}`;
+
+  console.log(url);
+
   const res = await fetch(url);
 
   if (!res.ok) throw new Error(res.statusText);
