@@ -10,6 +10,7 @@ import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Checkbox from "@mui/material/Checkbox";
+import Skeleton from "@mui/material/Skeleton";
 import { AppTableToolbar } from "@/components/Table/AppTableToolbar";
 import { HeadCell } from "@/components/Table/utils";
 import { AppTableHead } from "@/components/Table/AppTableHead";
@@ -23,6 +24,7 @@ interface Props<T> {
   page: number;
   rowsPerPage: number;
   total?: number;
+  loading?: boolean; // nouveau prop
   onRequestSort: (property: keyof T) => void;
   onChangePage: (newPage: number) => void;
   onChangeRowsPerPage: (newRowsPerPage: number) => void;
@@ -37,6 +39,7 @@ export default function AppTable<T>({
   page,
   rowsPerPage,
   total,
+  loading = false,
   onRequestSort,
   onChangePage,
   onChangeRowsPerPage,
@@ -93,44 +96,61 @@ export default function AppTable<T>({
               rowCount={rows.length}
             />
             <TableBody>
-              {rows.map((row, index) => {
-                const isItemSelected = selected.includes(row.id);
-                const labelId = `enhanced-table-checkbox-${index}`;
-
-                return (
-                  <TableRow
-                    hover
-                    onClick={(event) => handleClick(event, row.id)}
-                    role="checkbox"
-                    aria-checked={isItemSelected}
-                    tabIndex={-1}
-                    key={row.id}
-                    selected={isItemSelected}
-                    sx={{ cursor: "pointer" }}
-                  >
-                    <TableCell padding="checkbox">
-                      <Checkbox color="primary" checked={isItemSelected} />
-                    </TableCell>
-                    {headCells.map((headCell, index) => (
-                      <TableCell
-                        key={headCell.id as string}
-                        id={labelId}
-                        component={index === 0 ? "th" : undefined}
-                        scope="row"
-                        padding="none"
-                      >
-                        {headCell.children
-                          ? headCell.children(
-                              headCell.id,
-                              row[headCell.id] as string | number | boolean,
-                            )
-                          : (row[headCell.id] as string | number | boolean)}
+              {loading
+                ? Array.from({ length: rowsPerPage }).map((_, index) => (
+                    <TableRow key={index}>
+                      <TableCell>
+                        <Skeleton
+                          variant="rectangular"
+                          width={18}
+                          height={18}
+                        />
                       </TableCell>
-                    ))}
-                  </TableRow>
-                );
-              })}
-              {emptyRows > 0 && (
+                      {headCells.map((_, i) => (
+                        <TableCell key={i}>
+                          <Skeleton variant="text" />
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))
+                : rows.map((row, index) => {
+                    const isItemSelected = selected.includes(row.id);
+                    const labelId = `enhanced-table-checkbox-${index}`;
+
+                    return (
+                      <TableRow
+                        hover
+                        onClick={(event) => handleClick(event, row.id)}
+                        role="checkbox"
+                        aria-checked={isItemSelected}
+                        tabIndex={-1}
+                        key={row.id}
+                        selected={isItemSelected}
+                        sx={{ cursor: "pointer" }}
+                      >
+                        <TableCell padding="checkbox">
+                          <Checkbox color="primary" checked={isItemSelected} />
+                        </TableCell>
+                        {headCells.map((headCell, idx) => (
+                          <TableCell
+                            key={headCell.id as string}
+                            id={labelId}
+                            component={idx === 0 ? "th" : undefined}
+                            scope="row"
+                            padding="none"
+                          >
+                            {headCell.children
+                              ? headCell.children(
+                                  headCell.id,
+                                  row[headCell.id] as string | number | boolean,
+                                )
+                              : (row[headCell.id] as string | number | boolean)}
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    );
+                  })}
+              {!loading && emptyRows > 0 && (
                 <TableRow style={{ height: 53 * emptyRows }}>
                   <TableCell colSpan={6} />
                 </TableRow>

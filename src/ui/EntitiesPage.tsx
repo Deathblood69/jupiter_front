@@ -7,7 +7,6 @@ import { useGetEntities } from "@/hooks/useGetEntities";
 import { HeadCell } from "@/components/Table/utils";
 import SearchBar from "@/components/Search/SearchBar";
 import useSearch from "@/hooks/useSearch";
-import AppLoading from "@/app/AppLoading";
 
 interface Props<T> {
   title: string;
@@ -50,9 +49,7 @@ export default function EntitiesPage<T>({
     onSearch("page", 1);
   };
 
-  return isLoading ? (
-    <AppLoading />
-  ) : (
+  return (
     <Box sx={{ p: 3 }}>
       <SearchBar search={input} onSearch={handleSearchInput} />
       <AppTable<T>
@@ -64,6 +61,7 @@ export default function EntitiesPage<T>({
         page={page}
         rowsPerPage={perPage}
         total={total}
+        loading={isLoading}
         onRequestSort={handleRequestSort}
         onChangePage={handleChangePage}
         onChangeRowsPerPage={handleChangeRowsPerPage}
