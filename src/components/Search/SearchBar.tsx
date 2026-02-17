@@ -2,22 +2,28 @@ import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 
 interface Props {
+  id: string;
   title: string;
-  search: string;
-  onSearch: (value: string) => void;
+  defaultValue: string;
+  onInputChange: (value: string) => void;
 }
 
-export default function SearchBar({ title, search, onSearch }: Props) {
+export default function SearchBar({
+  id,
+  title,
+  defaultValue,
+  onInputChange,
+}: Props) {
   return (
     <Autocomplete
       fullWidth={true}
       freeSolo
-      value={search}
-      onInputChange={(_, newValue) => onSearch(newValue)}
+      defaultValue={defaultValue}
+      onInputChange={(_, newValue) => onInputChange(newValue)}
       disableClearable
       options={[]}
       renderInput={(params) => (
-        <TextField {...params} label={title} type="search" />
+        <TextField {...params} name={id} label={title} type="search" />
       )}
     />
   );

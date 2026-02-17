@@ -25,6 +25,7 @@ export default function Page() {
         api={entityConfig.api}
         headCells={entityConfig.headCells}
         defaultSort={entityConfig.defaultSort}
+        filter={entityConfig.filter}
       />
     </Fragment>
   );

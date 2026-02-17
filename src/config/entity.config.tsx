@@ -1,6 +1,8 @@
 import HierarchyBreadcrumb from "@/ui/HierarchyBreadcrumb";
 import { EndpointAPI } from "@/types/EndpointAPI";
 import { EntityConfig } from "@/types/EntityConfig";
+import UserFilter from "@/ui/filter/UserFilter";
+import { Fragment } from "react";
 
 export enum EntityType {
   enterprise = "enterprise",
@@ -24,6 +26,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
       },
     ],
     defaultSort: "name",
+    filter: <Fragment />,
   },
   [EntityType.service]: {
     name: "Service",
@@ -47,6 +50,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
       },
     ],
     defaultSort: "name",
+    filter: <Fragment />,
   },
   [EntityType.sector]: {
     name: "Sector",
@@ -70,6 +74,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
       },
     ],
     defaultSort: "name",
+    filter: <Fragment />,
   },
   [EntityType.office]: {
     name: "Office",
@@ -93,6 +98,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
       },
     ],
     defaultSort: "name",
+    filter: <Fragment />,
   },
   [EntityType.user]: {
     name: "User",
@@ -128,5 +134,6 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
       },
     ],
     defaultSort: "name",
+    filter: <UserFilter />,
   },
 };

@@ -6,13 +6,15 @@ import Box from "@mui/material/Box";
 import { useGetEntities } from "@/hooks/useGetEntities";
 import { HeadCell } from "@/components/Table/utils";
 import useSearch from "@/hooks/useSearch";
-import FiltersBox from "@/ui/filters/FiltersBox";
+import FiltersBox from "@/ui/FiltersBox";
+import { ReactNode } from "react";
 
 interface Props<T> {
   title: string;
   api: EndpointAPI;
   headCells: readonly HeadCell<T>[];
   defaultSort: keyof T;
+  filter: ReactNode;
 }
 
 export default function EntitiesPage<T>({
@@ -20,6 +22,7 @@ export default function EntitiesPage<T>({
   api,
   headCells,
   defaultSort,
+  filter,
 }: Props<T>) {
   const [{ input, order, orderBy, page, perPage }, onSearch] = useSearch<T>();
 
@@ -31,7 +34,7 @@ export default function EntitiesPage<T>({
     sortBy: orderBy ?? defaultSort,
   });
 
-  function handleSearchInput(value: Record<string, string>) {
+  function handleSearchInput(value: Record<string, string | string[]>) {
     onSearch("input", value);
   }
 
@@ -52,7 +55,9 @@ export default function EntitiesPage<T>({
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2, p: 3 }}>
-      <FiltersBox filter={input} onFilter={handleSearchInput} />
+      <FiltersBox filter={input} onFilter={handleSearchInput}>
+        {filter}
+      </FiltersBox>
       <AppTable<T>
         title={title}
         headCells={headCells}
