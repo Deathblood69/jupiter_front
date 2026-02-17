@@ -10,7 +10,6 @@ import { AppDrawerHeader } from "@/components/Drawer/AppDrawerHeader";
 import { AppDrawer } from "@/components/Drawer/AppDrawer";
 import { MENU_ITEMS } from "@/config/menu.config";
 import { useRouter } from "next/navigation";
-import SelectContent from "@/components/SelectContent";
 
 interface Props {
   children: ReactNode;
@@ -35,10 +34,6 @@ export default function MiniDrawer({ children }: Props) {
             {"Application"}
           </Typography>
         </AppDrawerHeader>
-        <Divider />
-        <Box padding={2}>
-          <SelectContent />
-        </Box>
         <Divider />
         <AppListItems
           open={true}
