@@ -22,8 +22,13 @@ export const UserDTOFilterSchema = z.object({
       message: "Name contains invalid characters",
     })
     .optional()
+    .transform((val) => val ?? ""),
+  email: z
+    .email({ message: "Invalid email" })
+    .optional()
+
+    .transform((val) => val ?? "")
     .or(z.literal("")),
-  email: z.email({ message: "Invalid email" }).optional().or(z.literal("")),
   phone: z
     .string()
     .regex(/^(\+\d{2} \d(?: \d{2}){4}|\d{2}(?: \d{2}){4})$/, {
@@ -31,6 +36,11 @@ export const UserDTOFilterSchema = z.object({
         "Invalid phone number. Must be +XX X XX XX XX XX or XX XX XX XX XX",
     })
     .optional()
+    .transform((val) => val ?? "")
     .or(z.literal("")),
-  officeId: z.string().optional(),
+  officeId: z
+    .string()
+    .optional()
+    .transform((val) => val ?? "")
+    .or(z.literal("")),
 });
