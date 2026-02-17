@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface SearchOptions<T> {
-  input: Record<string, string>;
+  input: Record<string, string | string[]>; // support des tableaux pour filtres multiples
   order: "asc" | "desc";
   orderBy?: keyof T;
   page: number;
@@ -28,9 +28,23 @@ export default function useSearch<T>(
 
     const query = Object.fromEntries(searchParams.entries());
 
+    // Extraire les inputs directement depuis les paramètres
+    const input: Record<string, string | string[]> = { ...initial.input };
+    searchParams.forEach((value, key) => {
+      if (["order", "orderBy", "page", "perPage"].includes(key)) return;
+
+      if (input[key]) {
+        input[key] = Array.isArray(input[key])
+          ? [...(input[key] as string[]), value]
+          : [input[key] as string, value];
+      } else {
+        input[key] = value;
+      }
+    });
+
     return {
       ...initial,
-      input: query.input ? JSON.parse(query.input) : initial.input,
+      input,
       order: (query.order as "asc" | "desc") || initial.order,
       orderBy: (query.orderBy as keyof T) || initial.orderBy,
       page: query.page ? parseInt(query.page, 10) : initial.page,
@@ -41,10 +55,16 @@ export default function useSearch<T>(
   useEffect(() => {
     const params = new URLSearchParams();
 
-    if (search.orderBy) {
-      params.set("orderBy", search.orderBy as string);
-    }
+    // Ajouter chaque input comme paramètre simple
+    Object.entries(search.input).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((v) => params.append(key, v));
+      } else {
+        params.set(key, value);
+      }
+    });
 
+    if (search.orderBy) params.set("orderBy", search.orderBy as string);
     params.set("order", search.order);
     params.set("page", search.page.toString());
     params.set("perPage", search.perPage.toString());
@@ -52,9 +72,9 @@ export default function useSearch<T>(
     router.replace(`${pathname}?${params.toString()}`);
   }, [search, pathname, router]);
 
-  function handleSearch(
-    key: keyof SearchOptions<T>,
-    value: string | number | symbol | Record<string, string> | undefined,
+  function handleSearch<K extends keyof SearchOptions<T>>(
+    key: K,
+    value: SearchOptions<T>[K],
   ) {
     setSearch((prev) => ({ ...prev, [key]: value }));
   }
