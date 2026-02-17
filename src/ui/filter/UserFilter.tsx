@@ -1,7 +1,9 @@
 import { Fragment, useState } from "react";
-import SearchBar from "@/components/Search/SearchBar";
 import { Grid } from "@mui/material";
-import { defaultUserDTOFilter, UserDTOFilter } from "@/dto/UserDTO";
+import { defaultUserDTOFilter, UserDTOFilter, UserDTOFilterSchema } from "@/dto/UserDTOFilter";
+import AppPhoneField from "@/components/Fields/AppPhoneField";
+import AppEmailField from "@/components/Fields/AppEmailField";
+import AppNameField from "@/components/Fields/AppNameField";
 
 interface Props {
   value?: UserDTOFilter;
@@ -13,42 +15,79 @@ export default function UserFilter({ value }: Props) {
     ...value,
   });
 
-  function handleChange(key: string, value: string) {
+  const [errors, setErrors] = useState<Record<keyof UserDTOFilter, string>>({
+    name: "",
+    email: "",
+    phone: "",
+    officeId: "",
+  });
+
+  function handleChange(key: keyof UserDTOFilter, value: string) {
+    // Mettre à jour l'état immédiatement pour que le champ reste éditable
     setState((prev) => ({ ...prev, [key]: value }));
+
+    // Validation Zod
+    const newState = { ...state, [key]: value };
+    const result = UserDTOFilterSchema.safeParse(newState);
+
+    if (result.success) {
+      // Réinitialiser toutes les erreurs
+      setErrors({
+        name: "",
+        email: "",
+        phone: "",
+        officeId: "",
+      });
+    } else {
+      // Construire l'objet errors pour tous les champs
+      const newErrors: Record<keyof UserDTOFilter, string> = {
+        name: "",
+        email: "",
+        phone: "",
+        officeId: "",
+      };
+
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0] as keyof UserDTOFilter;
+        if (field in newErrors && !newErrors[field]) {
+          newErrors[field] = issue.message;
+        }
+      });
+
+      setErrors(newErrors);
+    }
   }
 
   return (
     <Fragment>
       <Grid size={6}>
-        <SearchBar
-          id={"name"}
-          title="Name"
+        <AppNameField
+          id="name"
+          label="Name"
           value={state.name}
-          onInputChange={(value) => handleChange("name", value)}
+          onChange={(value) => handleChange("name", value)}
+          error={!!errors.name}
+          helperText={errors.name}
         />
       </Grid>
       <Grid size={6}>
-        <SearchBar
-          id={"email"}
-          title="Email"
+        <AppEmailField
+          id="email"
+          label="Email"
           value={state.email}
-          onInputChange={(value) => handleChange("email", value)}
+          onChange={(value) => handleChange("email", value)}
+          error={!!errors.email}
+          helperText={errors.email}
         />
       </Grid>
       <Grid size={6}>
-        <SearchBar
-          id={"phone"}
-          title="Phone"
+        <AppPhoneField
+          id="phone"
+          label="Phone"
           value={state.phone}
-          onInputChange={(value) => handleChange("phone", value)}
-        />
-      </Grid>
-      <Grid size={6}>
-        <SearchBar
-          id={"officeId"}
-          title="Office"
-          value={state.officeId}
-          onInputChange={(value) => handleChange("office", value)}
+          onChange={(value) => handleChange("phone", value)}
+          error={!!errors.phone}
+          helperText={errors.phone}
         />
       </Grid>
     </Fragment>
