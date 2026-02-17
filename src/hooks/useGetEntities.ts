@@ -5,7 +5,7 @@ import { EndpointAPI } from "@/types/EndpointAPI";
 import { getEntities } from "@/queries/getEntities";
 
 interface Options {
-  input: Record<string, string>;
+  input: Record<string, string | string[]>;
   page: number;
   pageSize: number;
   sort: "asc" | "desc";
