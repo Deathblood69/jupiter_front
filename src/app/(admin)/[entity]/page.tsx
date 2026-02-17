@@ -14,8 +14,6 @@ export default function Page() {
     (conf) => conf.api === entity,
   );
 
-  console.log(entityConfig, entity);
-
   if (!entityConfig) {
     return notFound();
   }

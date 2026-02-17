@@ -12,7 +12,5 @@ export async function getEntities<T>(
 
   const parsedJson = (await res.json()) as Fetch<T>;
 
-  console.log("parsedJson", parsedJson);
-
   return { rows: parsedJson.data, total: parsedJson.items };
 }
