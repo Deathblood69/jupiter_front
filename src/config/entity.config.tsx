@@ -12,7 +12,7 @@ export enum EntityType {
   user = "user",
 }
 
-export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
+export const ENTITY_CONFIG: Record<EntityType, EntityConfig<never>> = {
   [EntityType.enterprise]: {
     name: "Enterprise",
     pluralName: "Enterprises",

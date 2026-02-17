@@ -4,7 +4,7 @@ import { Grid } from "@mui/material";
 import { defaultUserDTOFilter, UserDTOFilter } from "@/dto/UserDTO";
 
 interface Props {
-  value: UserDTOFilter;
+  value?: UserDTOFilter;
 }
 
 export default function UserFilter({ value }: Props) {
@@ -23,7 +23,7 @@ export default function UserFilter({ value }: Props) {
         <SearchBar
           id={"name"}
           title="Name"
-          defaultValue={state.name}
+          value={state.name}
           onInputChange={(value) => handleChange("name", value)}
         />
       </Grid>
@@ -31,7 +31,7 @@ export default function UserFilter({ value }: Props) {
         <SearchBar
           id={"email"}
           title="Email"
-          defaultValue={state.email}
+          value={state.email}
           onInputChange={(value) => handleChange("email", value)}
         />
       </Grid>
@@ -39,7 +39,7 @@ export default function UserFilter({ value }: Props) {
         <SearchBar
           id={"phone"}
           title="Phone"
-          defaultValue={state.phone}
+          value={state.phone}
           onInputChange={(value) => handleChange("phone", value)}
         />
       </Grid>
@@ -47,7 +47,7 @@ export default function UserFilter({ value }: Props) {
         <SearchBar
           id={"officeId"}
           title="Office"
-          defaultValue={state.officeId}
+          value={state.officeId}
           onInputChange={(value) => handleChange("office", value)}
         />
       </Grid>
