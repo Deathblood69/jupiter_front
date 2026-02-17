@@ -23,6 +23,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
         label: "Name",
       },
     ],
+    defaultSort: "name",
   },
   [EntityType.service]: {
     name: "Service",
@@ -45,6 +46,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
         ),
       },
     ],
+    defaultSort: "name",
   },
   [EntityType.sector]: {
     name: "Sector",
@@ -67,6 +69,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
         ),
       },
     ],
+    defaultSort: "name",
   },
   [EntityType.office]: {
     name: "Office",
@@ -89,6 +92,7 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
         ),
       },
     ],
+    defaultSort: "name",
   },
   [EntityType.user]: {
     name: "User",
@@ -123,5 +127,6 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<any>> = {
         ),
       },
     ],
+    defaultSort: "name",
   },
 };

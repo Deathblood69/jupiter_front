@@ -6,4 +6,5 @@ export interface EntityConfig<T> {
   pluralName: string;
   api: EndpointAPI;
   headCells: readonly HeadCell<T>[];
+  defaultSort: keyof T;
 }

@@ -1,18 +1,18 @@
 import { Fetch } from "@/types/Fetch";
 import { EndpointAPI } from "@/types/EndpointAPI";
 
-interface Options {
-  page: number;
-  pageSize: number;
-}
-
 export async function getEntities<T>(
   entity: EndpointAPI,
-  { page, pageSize }: Options | undefined = { page: 1, pageSize: 25 },
-): Promise<Fetch<T>> {
-  return fetch(
-    `http://localhost:8080/${entity}?_page=${page}&_per_page=${pageSize}`,
-  )
-    .then((res) => res.json())
-    .then((users) => users);
+  searchParams: URLSearchParams,
+) {
+  const url = `http://localhost:8080/${entity}?${searchParams.toString()}`;
+  const res = await fetch(url);
+
+  if (!res.ok) throw new Error(res.statusText);
+
+  const parsedJson = (await res.json()) as Fetch<T>;
+
+  console.log("parsedJson", parsedJson);
+
+  return { rows: parsedJson.data, total: parsedJson.items };
 }

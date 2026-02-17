@@ -4,15 +4,32 @@ import { useQuery } from "@tanstack/react-query";
 import { EndpointAPI } from "@/types/EndpointAPI";
 import { getEntities } from "@/queries/getEntities";
 
-export function useGetEntities<T>(entity: EndpointAPI) {
+interface Options {
+  page: number;
+  pageSize: number;
+  sort: "asc" | "desc";
+  sortBy: string | number | symbol;
+}
+
+export function useGetEntities<T>(entity: EndpointAPI, options: Options) {
   const { isLoading, data: data } = useQuery({
-    queryKey: [entity],
-    queryFn: () => getEntities<T & { id: string }>(entity),
+    queryKey: [entity, options],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      params.append("_page", String(options.page));
+      params.append("_per_page", String(options.pageSize));
+      params.append(
+        "_sort",
+        (options.sort === "asc" ? "+" : "-") + String(options.sortBy),
+      );
+
+      return getEntities<T & { id: string }>(entity, params);
+    },
   });
 
   return {
-    data: data?.data ?? [],
-    total: data?.items,
+    data: data?.rows ?? [],
+    total: data?.total ?? 0,
     isLoading,
   };
 }

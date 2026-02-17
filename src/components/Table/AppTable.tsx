@@ -11,14 +11,14 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Checkbox from "@mui/material/Checkbox";
 import { AppTableToolbar } from "@/components/Table/AppTableToolbar";
-import { HeadCell, Order } from "@/components/Table/utils";
+import { HeadCell } from "@/components/Table/utils";
 import { AppTableHead } from "@/components/Table/AppTableHead";
 
 interface Props<T> {
   title: string;
   headCells: readonly HeadCell<T>[];
   rows: (T & { id: string })[];
-  order: Order;
+  order: "asc" | "desc";
   orderBy?: keyof T;
   page: number;
   rowsPerPage: number;
@@ -71,8 +71,7 @@ export default function AppTable<T>({
     setSelected(newSelected);
   };
 
-  const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+  const emptyRows = Math.max(0, rowsPerPage - rows.length);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -143,12 +142,12 @@ export default function AppTable<T>({
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
           count={total ?? rows.length}
-          rowsPerPage={rows.length}
+          rowsPerPage={rowsPerPage}
           page={page}
           onPageChange={(_, newPage) => onChangePage(newPage)}
-          onRowsPerPageChange={(event) =>
-            onChangeRowsPerPage(parseInt(event.target.value, 10))
-          }
+          onRowsPerPageChange={(event) => {
+            return onChangeRowsPerPage(parseInt(event.target.value, 10));
+          }}
         />
       </Paper>
     </Box>
