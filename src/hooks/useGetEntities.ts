@@ -22,7 +22,6 @@ export function useGetEntities<T>(entity: EndpointAPI, options: Options) {
         "_sort",
         (options.sort === "asc" ? "+" : "-") + String(options.sortBy),
       );
-
       return getEntities<T & { id: string }>(entity, params);
     },
   });

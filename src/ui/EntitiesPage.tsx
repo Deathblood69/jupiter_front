@@ -25,11 +25,15 @@ export default function EntitiesPage<T>({
   const [{ input, order, orderBy, page, perPage }, onSearch] = useSearch<T>();
 
   const { data, total, isLoading } = useGetEntities<T>(api, {
-    page: page,
+    page,
     pageSize: perPage,
     sort: order,
     sortBy: orderBy ?? defaultSort,
   });
+
+  function handleSearchInput(value: string) {
+    onSearch("input", value);
+  }
 
   const handleRequestSort = (property: keyof T) => {
     const isAsc = orderBy === property && order === "asc";
@@ -50,10 +54,7 @@ export default function EntitiesPage<T>({
     <AppLoading />
   ) : (
     <Box sx={{ p: 3 }}>
-      <SearchBar
-        search={input}
-        onSearch={(value) => onSearch("input", value)}
-      />
+      <SearchBar search={input} onSearch={handleSearchInput} />
       <AppTable<T>
         title={title}
         headCells={headCells}
