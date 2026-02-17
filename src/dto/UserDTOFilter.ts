@@ -15,11 +15,20 @@ export const defaultUserDTOFilter: UserDTOFilter = {
 };
 
 export const UserDTOFilterSchema = z.object({
-  name: z.string().min(3).optional(),
-  email: z.email().optional().or(z.literal("")),
+  name: z
+    .string()
+    .min(1, { message: "Name is required" })
+    .regex(/^[A-Za-zÀ-ÖØ-öø-ÿ '-]+$/, {
+      message: "Name contains invalid characters",
+    })
+    .optional(),
+  email: z.email({ message: "Invalid email" }).optional().or(z.literal("")),
   phone: z
     .string()
-    .regex(/^\+?[0-9\s\-]{6,15}$/, { message: "Téléphone invalide" })
+    .regex(/^(\+\d{2} \d(?: \d{2}){4}|\d{2}(?: \d{2}){4})$/, {
+      message:
+        "Invalid phone number. Must be +XX X XX XX XX XX or XX XX XX XX XX",
+    })
     .optional(),
   officeId: z.string().optional(),
 });

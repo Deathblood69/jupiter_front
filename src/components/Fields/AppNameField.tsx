@@ -21,6 +21,7 @@ export default function AppNameField({
     <TextField
       fullWidth
       id={id}
+      name={id}
       label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}

@@ -18,6 +18,8 @@ export function useGetEntities<T>(entity: EndpointAPI, options: Options) {
     queryFn: () => {
       const params = new URLSearchParams();
 
+      console.log(options.input);
+
       params.append("_page", String(options.page));
       params.append("_per_page", String(options.pageSize));
       params.append(

@@ -31,6 +31,7 @@ export default function FiltersBox({ filter, onFilter, children }: Props) {
     formData.forEach((value, key) => {
       values[key] = value.toString();
     });
+    console.log(values);
     onFilter(values);
   }
 
