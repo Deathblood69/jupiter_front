@@ -3,12 +3,14 @@ import { EndpointAPI } from "@/types/EndpointAPI";
 import {
   defaultUserDTOFilter,
   USER_HEAD_CELLS,
+  UserDTO,
   UserDTOFilter,
   UserDTOFilterSchema,
 } from "@/entities/user";
 import {
   defaultServiceDTOFilter,
   SERVICE_HEAD_CELLS,
+  ServiceDTO,
   ServiceDTOFilter,
   ServiceDTOFilterSchema,
 } from "@/entities/service";
@@ -16,18 +18,21 @@ import HeadCell from "@/types/HeadCell";
 import {
   defaultSectorDTOFilter,
   SECTOR_HEAD_CELLS,
+  SectorDTO,
   SectorDTOFilter,
   SectorDTOFilterSchema,
 } from "@/entities/sector";
 import {
   defaultOfficeDTOFilter,
   OFFICE_HEAD_CELLS,
+  OfficeDTO,
   OfficeDTOFilter,
   OfficeDTOFilterSchema,
 } from "@/entities/office";
 import {
   defaultEnterpriseDTOFilter,
   ENTERPRISE_HEAD_CELLS,
+  EnterpriseDTO,
   EnterpriseDTOFilter,
   EnterpriseFilterSchema,
 } from "@/entities/enterprise";
@@ -44,13 +49,12 @@ export enum EntityType {
   user = "user",
 }
 
-export interface EntityConfig<T> {
-  name: string;
-  pluralName: string;
-  defaultSort: keyof T;
-  api: EndpointAPI;
-  headCells: readonly HeadCell<T>[];
-  filter: ReactNode;
+export interface EntityDTOMap {
+  [EntityType.enterprise]: EnterpriseDTO;
+  [EntityType.office]: OfficeDTO;
+  [EntityType.sector]: SectorDTO;
+  [EntityType.service]: ServiceDTO;
+  [EntityType.user]: UserDTO;
 }
 
 export const ENTITY_CONFIG: Record<EntityType, EntityConfig<never>> = {
@@ -129,3 +133,12 @@ export const ENTITY_CONFIG: Record<EntityType, EntityConfig<never>> = {
     ),
   },
 };
+
+export interface EntityConfig<T> {
+  name: string;
+  pluralName: string;
+  defaultSort: keyof T;
+  api: EndpointAPI;
+  headCells: readonly HeadCell<T>[];
+  filter: ReactNode;
+}

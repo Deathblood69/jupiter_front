@@ -1,7 +1,7 @@
 import { FetchArray } from "@/types/FetchArray";
 import { EndpointAPI } from "@/types/EndpointAPI";
 
-export async function getEntities<T>(
+export async function getEntitiesPaginated<T>(
   entity: EndpointAPI,
   searchParams?: URLSearchParams,
 ) {
@@ -13,5 +13,7 @@ export async function getEntities<T>(
 
   const parsedJson = (await res.json()) as FetchArray<T>;
 
-  return { rows: parsedJson.data, total: parsedJson.items };
+  console.log(parsedJson);
+
+  return { rows: parsedJson.data ?? parsedJson, total: parsedJson.items };
 }

@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { EndpointAPI } from "@/types/EndpointAPI";
-import { getEntities } from "@/queries/getEntities";
+import { getEntitiesPaginated } from "@/queries/getEntitiesPaginated";
 
 interface Options {
   input: Record<string, string | string[]>;
@@ -27,7 +27,7 @@ export function useGetEntities<T>(entity: EndpointAPI, options: Options) {
         (options.sort === "asc" ? "" : "-") + String(options.sortBy),
       );
 
-      return getEntities<T & { id: string }>(entity, params);
+      return getEntitiesPaginated<T & { id: string }>(entity, params);
     },
   });
 
