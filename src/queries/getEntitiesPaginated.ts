@@ -13,7 +13,5 @@ export async function getEntitiesPaginated<T>(
 
   const parsedJson = (await res.json()) as FetchArray<T>;
 
-  console.log(parsedJson);
-
   return { rows: parsedJson.data ?? parsedJson, total: parsedJson.items };
 }
