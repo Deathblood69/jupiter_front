@@ -15,6 +15,8 @@ interface Props {
   children: ReactNode;
 }
 
+const drawerWidth = 240;
+
 export default function MiniDrawer({ children }: Props) {
   const router = useRouter();
 
@@ -41,7 +43,9 @@ export default function MiniDrawer({ children }: Props) {
           onClickItem={handleClickItem}
         />
       </AppDrawer>
-      <Box component="main">{children}</Box>
+      <Box component="main" sx={{ ml: `${drawerWidth}px` }}>
+        {children}
+      </Box>
     </Fragment>
   );
 }
